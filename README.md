@@ -880,7 +880,11 @@ Skor hanyalah sebagian bukti: alat otomatis tidak menangkap seluruh masalah akse
 - Beberapa komponen masih menggunakan CSS Modules, yaitu `FormLogin`, `FilterJurnal`, `FormJurnal`, `FormReview`, `RingkasanJurnal`, dan `PesertaCard`. Penyesuaian tema gelap dilakukan melalui token pada `:root.dark`.
 - Penggunaan `localStorage` terdapat pada hook `useLocalStorage.ts` untuk penyimpanan preferensi tema. Perlu dipastikan tidak digunakan untuk menyimpan token autentikasi.
 - Beberapa `console.log` masih ditemukan pada komponen aplikasi dan latihan. Log debug yang tidak diperlukan perlu dibersihkan sebelum rilis.
+### 11. Mengapa Fungsi Murni Lebih Mudah Diuji daripada Komponen?
 
+Fungsi murni lebih mudah diuji karena hasilnya hanya bergantung pada input yang diberikan. Pengujiannya tidak memerlukan tampilan, DOM, jaringan, maupun state tambahan. Hasil pengujian juga lebih mudah diprediksi dan prosesnya lebih cepat.
+
+Berbeda dengan pengujian komponen yang membutuhkan lingkungan seperti jsdom, provider, dan proses render. Oleh karena itu, pengujian fungsi murni lebih sederhana dan mudah dilakukan.
 
 ## Penutup
 
