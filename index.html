@@ -1,9 +1,28 @@
+
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>magang-web</title>
+
+    <script>
+      // Menentukan tema sebelum React berjalan.
+      (function () {
+        try {
+          var simpan = localStorage.getItem("tema");
+          var gelap =
+            simpan === "gelap" ||
+            ((simpan === null || simpan === "sistem") &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+          if (gelap) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>Magang Web Ajeng</title>
   </head>
   <body>
     <div id="root"></div>

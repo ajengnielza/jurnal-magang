@@ -3,7 +3,10 @@ import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import FilterJurnalMentor from "../components/jurnal/FilterJurnalMentor";
 import HasilDaftarJurnal from "../components/jurnal/HasilDaftarJurnal";
-import TabelJurnalMentor from "../components/jurnal/TabelJurnalMentor";
+import DaftarJurnalMentor from "../components/jurnal/DaftarJurnalMentor";
+import KerangkaJurnalMentor from "../components/jurnal/KerangkaJurnalMentor";
+import Button from "../components/ui/Button";
+import KeadaanKosong from "../components/ui/KeadaanKosong";
 import Kartu from "../components/ui/Kartu";
 import { jurnalMentorOptions, useJurnalMentor } from "../hooks/jurnal";
 import type { FilterStatus } from "../utils/parameter";
@@ -60,34 +63,64 @@ export default function HalamanMentorJurnal() {
       ubahParam(lama, { status: undefined, dari: undefined, sampai: undefined }, { resetHalaman: true }),
     );
   }
-
-  return (
-    <>
-      <h1>Panel Mentor</h1>
-
-      <Kartu judul="Filter">
-        <FilterJurnalMentor
-          status={p.status ?? "semua"}
-          dari={p.dari}
-          sampai={p.sampai}
-          adaFilter={adaFilter}
-          onStatus={ubahStatus}
-          onDari={ubahDari}
-          onSampai={ubahSampai}
-          onReset={resetFilter}
-        />
-      </Kartu>
-
-      <Kartu judul="Semua jurnal">
-        <HasilDaftarJurnal
-          query={query}
-          onGantiHalaman={gantiHalaman}
-          pesanKosong={adaFilter ? "Tidak ada jurnal yang cocok dengan filter." : "Belum ada jurnal."}
-          tampilkan={(daftar) => (
-            <TabelJurnalMentor daftar={daftar} urut={p.urut} arah={p.arah} onUrut={urutKe} />
-          )}
-        />
-      </Kartu>
-    </>
+  function ubahUrutArah(urut: SortJurnal, arah: Arah) {
+  setParams((lama) =>
+    ubahParam(lama, { urut, arah }, { resetHalaman: true })
   );
+}
+
+return (
+  <>
+    <h1>Panel Mentor</h1>
+
+    <Kartu judul="Filter">
+      <FilterJurnalMentor
+        status={p.status ?? "semua"}
+        dari={p.dari}
+        sampai={p.sampai}
+        urut={p.urut}
+        arah={p.arah}
+        adaFilter={adaFilter}
+        onStatus={ubahStatus}
+        onDari={ubahDari}
+        onSampai={ubahSampai}
+        onUrutArah={ubahUrutArah}
+        onReset={resetFilter}
+      />
+    </Kartu>
+
+    <Kartu judul="Semua jurnal">
+      <HasilDaftarJurnal
+        query={query}
+        onGantiHalaman={gantiHalaman}
+        kerangka={<KerangkaJurnalMentor />}
+        kosong={
+          adaFilter ? (
+            <KeadaanKosong judul="Tidak ada jurnal yang cocok dengan filter">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={resetFilter}
+              >
+                Hapus filter
+              </Button>
+            </KeadaanKosong>
+          ) : (
+            <KeadaanKosong judul="Belum ada jurnal">
+              Jurnal dari peserta akan muncul di sini.
+            </KeadaanKosong>
+          )
+        }
+        tampilkan={(daftar) => (
+          <DaftarJurnalMentor
+            daftar={daftar}
+            urut={p.urut}
+            arah={p.arah}
+            onUrut={urutKe}
+          />
+        )}
+      />
+    </Kartu>
+  </>
+);
 }

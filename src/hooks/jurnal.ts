@@ -13,6 +13,7 @@ import {
   ambilJurnalSaya,
   ambilSemuaJurnal,
   buatJurnal,
+  hapusJurnal,
   reviewJurnal,
 } from "../api/jurnal";
 
@@ -95,7 +96,22 @@ export function useBuatJurnal() {
   });
 }
 
-// 8. Mutation review jurnal
+// 8. Mutation hapus jurnal
+export function useHapusJurnal() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: number) => hapusJurnal(id),
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: kunciJurnal.semua,
+      });
+    },
+  });
+}
+
+// 9. Mutation review jurnal
 export function useReviewJurnal() {
   const queryClient = useQueryClient();
 
@@ -121,7 +137,7 @@ export function useReviewJurnal() {
   });
 }
 
-// 9. Review detail dengan pembaruan optimistis
+// 10. Review detail dengan pembaruan optimistis
 export function useReviewDetailOptimistis(id: number) {
   const queryClient = useQueryClient();
   const opsi = jurnalDetailOptions(id);

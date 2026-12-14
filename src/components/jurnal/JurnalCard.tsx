@@ -1,12 +1,11 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router";
+import type { Jurnal } from "../../api/types";
 import { formatTanggal } from "../../utils/format";
 import { adalahUrlHttp } from "../../utils/url";
 import Button from "../ui/Button";
-import styles from "./JurnalCard.module.css";
 import StatusBadge from "./StatusBadge";
-import { useNavigate } from "react-router";
-import type { Jurnal } from "../../api/types";
 
 interface JurnalCardProps {
   jurnal: Jurnal;
@@ -20,6 +19,8 @@ export default function JurnalCard({
   const [terbuka, setTerbuka] = useState(false);
   const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
 
+  const navigate = useNavigate();
+
   const jumlahLampiran = jurnal.lampiran?.length ?? 0;
 
   const link =
@@ -27,6 +28,7 @@ export default function JurnalCard({
       ? jurnal.linkCommit
       : null;
 
+  // Data turunan, bukan state.
   const adaDetail =
     Boolean(jurnal.hambatan) ||
     Boolean(jurnal.catatanMentor) ||
@@ -35,11 +37,9 @@ export default function JurnalCard({
 
   const detailTampil = terbuka && adaDetail;
 
-  const navigate = useNavigate();
-
   return (
-    <article className={styles.kartu}>
-      <div className={styles.kepala}>
+    <article className="mb-3 rounded-lg border border-slate-200 bg-white p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+      <div className="mb-3 flex items-start justify-between gap-2 text-sm text-slate-600 dark:text-slate-400">
         <time dateTime={jurnal.createdAt}>
           {formatTanggal(jurnal.createdAt)}
         </time>
@@ -47,9 +47,11 @@ export default function JurnalCard({
         <StatusBadge status={jurnal.statusReview} />
       </div>
 
-      <p className={styles.kegiatan}>{jurnal.kegiatan}</p>
+      <p className="whitespace-pre-wrap wrap-break-word">
+        {jurnal.kegiatan}
+      </p>
 
-      <div className={styles.aksi}>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         {adaDetail && (
           <Button
             variant="secondary"
@@ -82,9 +84,9 @@ export default function JurnalCard({
 
       {onHapus && konfirmasiHapus && (
         <div
-          className={styles.konfirmasi}
           role="group"
           aria-label="Konfirmasi hapus jurnal"
+          className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-900 dark:border-red-400/40 dark:bg-red-950/40 dark:text-red-200"
         >
           <span>Yakin menghapus jurnal ini?</span>
 
@@ -108,15 +110,17 @@ export default function JurnalCard({
       )}
 
       {detailTampil && (
-        <div className={styles.detail}>
-          {jurnal.hambatan && <p>Hambatan: {jurnal.hambatan}</p>}
+        <div className="mt-3 space-y-1 border-t border-slate-200 pt-3 text-sm dark:border-slate-700">
+          {jurnal.hambatan && (
+            <p>Hambatan: {jurnal.hambatan}</p>
+          )}
 
           {jurnal.catatanMentor && (
             <p>Catatan mentor: {jurnal.catatanMentor}</p>
           )}
 
           {(jumlahLampiran > 0 || link !== null) && (
-            <p className={styles.tambahan}>
+            <p className="text-slate-600 dark:text-slate-400">
               {jumlahLampiran > 0 && (
                 <span>Lampiran ({jumlahLampiran})</span>
               )}
@@ -124,7 +128,12 @@ export default function JurnalCard({
               {jumlahLampiran > 0 && link !== null && " · "}
 
               {link !== null && (
-                <a href={link} target="_blank" rel="noreferrer">
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-brand dark:text-blue-300"
+                >
                   Lihat commit
                 </a>
               )}

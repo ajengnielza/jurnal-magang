@@ -28,9 +28,9 @@ export default function TabelJurnalMentor({
 
   return (
     <div
-      className="overflow-x-auto"
+      className="hidden overflow-x-auto md:block"
       role="region"
-      aria-label="Tabel jurnal, dapat digulir ke samping"
+      aria-label="Tabel jurnal"
       tabIndex={0}
     >
       <table className="w-full min-w-[40rem] text-left text-sm">
@@ -38,7 +38,7 @@ export default function TabelJurnalMentor({
           Daftar jurnal peserta
         </caption>
 
-        <thead className="bg-slate-100">
+        <thead className="bg-slate-100 dark:bg-slate-700">
           <tr>
             <th
               scope="col"
@@ -48,7 +48,7 @@ export default function TabelJurnalMentor({
               <button
                 type="button"
                 onClick={() => onUrut("createdAt")}
-                className="inline-flex items-center gap-1 font-semibold hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="inline-flex items-center gap-1 font-semibold hover:text-brand dark:hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 Tanggal
                 <span aria-hidden="true">
@@ -73,7 +73,7 @@ export default function TabelJurnalMentor({
               <button
                 type="button"
                 onClick={() => onUrut("statusReview")}
-                className="inline-flex items-center gap-1 font-semibold hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="inline-flex items-center gap-1 font-semibold hover:text-brand dark:hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 Status
                 <span aria-hidden="true">

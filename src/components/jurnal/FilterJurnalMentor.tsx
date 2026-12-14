@@ -1,4 +1,5 @@
 import type { FilterStatus } from "../../utils/parameter";
+import type { Arah, SortJurnal } from "../../utils/paramJurnal";
 import Button from "../ui/Button";
 import { KELAS_INPUT } from "../ui/kelasInput";
 import FilterStatusJurnal from "./FilterStatusJurnal";
@@ -7,13 +8,15 @@ interface FilterJurnalMentorProps {
   status: FilterStatus;
   dari: string | undefined;
   sampai: string | undefined;
+  urut: SortJurnal;
+  arah: Arah;
   adaFilter: boolean;
   onStatus: (nilai: FilterStatus) => void;
   onDari: (nilai: string) => void;
   onSampai: (nilai: string) => void;
+  onUrutArah: (urut: SortJurnal, arah: Arah) => void;
   onReset: () => void;
 }
-
 export default function FilterJurnalMentor({
   status,
   dari,

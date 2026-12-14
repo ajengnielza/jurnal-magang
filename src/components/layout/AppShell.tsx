@@ -5,6 +5,7 @@ import type { Peran } from "../../auth/context";
 import { useAuth } from "../../auth/useAuth";
 import { cn } from "../../utils/cn";
 import Button from "../ui/Button";
+import PilihTema from "./PilihTema";
 
 interface ItemMenu {
   ke: string;
@@ -51,18 +52,18 @@ export default function AppShell() {
   }
 
   return (
-    <div className="min-h-dvh bg-slate-50 text-slate-900">
+    <div className="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
       {/* Tautan lompat untuk pengguna keyboard */}
       <a
         href="#konten"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow"
+       className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow dark:focus:bg-slate-800"
       >
         Lompat ke konten
       </a>
 
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-4 py-3 md:flex-nowrap">
-          <span className="font-semibold text-brand">
+          <span className="font-semibold text-brand dark:text-blue-300">
             Jurnal Magang
           </span>
 
@@ -97,10 +98,10 @@ export default function AppShell() {
                 onClick={() => setTerbuka(false)}
                 className={({ isActive }) =>
                   cn(
-                    "rounded px-3 py-2 text-sm no-underline hover:bg-brand-50",
+                    "rounded px-3 py-2 text-sm no-underline hover:bg-brand-50 dark:hover:bg-slate-700",
                     isActive
                       ? "font-semibold text-brand"
-                      : "text-slate-700",
+                      : "text-slate-700 dark:text-slate-300",
                   )
                 }
               >
@@ -109,10 +110,12 @@ export default function AppShell() {
             ))}
 
             {nama && (
-              <span className="px-3 py-2 text-sm text-slate-600">
+                <span className="px-3 py-2 text-sm text-slate-600 dark:text-slate-400">
                 {nama}
               </span>
             )}
+
+            <PilihTema />
 
             <Button
               variant="ghost"

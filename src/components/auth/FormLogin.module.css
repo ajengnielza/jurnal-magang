@@ -120,6 +120,46 @@
   font-size: 12px;
 }
 
+/* Mode gelap */
+:global(.dark) .card {
+  background: #1e293b;
+  border-color: #475569;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+:global(.dark) .icon {
+  background: #172554;
+}
+
+:global(.dark) .title,
+:global(.dark) .field label {
+  color: #f1f5f9;
+}
+
+:global(.dark) .description,
+:global(.dark) .footer {
+  color: #cbd5e1;
+}
+
+:global(.dark) .field input {
+  background: #0f172a;
+  border-color: #64748b;
+  color: #f1f5f9;
+}
+
+:global(.dark) .field input::placeholder {
+  color: #94a3b8;
+}
+
+:global(.dark) .field input:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.2);
+}
+
+:global(.dark) .footer {
+  border-top-color: #475569;
+}
+
 @media (max-width: 520px) {
   .container {
     padding: 28px 16px;

@@ -2,16 +2,19 @@ import type { StatusReview } from "../api/types";
 
 export type FilterStatus = "semua" | StatusReview;
 
-export function bacaFilterStatus(teks: string | null): FilterStatus {
-  if (
-    teks === "belum" ||
-    teks === "disetujui" ||
-    teks === "revisi"
-  ) {
-    return teks;
-  }
+const STATUS: Record<StatusReview, true> = {
+  belum: true,
+  disetujui: true,
+  revisi: true,
+};
 
-  return "semua";
+function adalahStatus(teks: string): teks is StatusReview {
+  return Object.hasOwn(STATUS, teks);
+}
+
+export function bacaFilterStatus(teks: string | null): FilterStatus {
+  if (teks === null) return "semua";
+  return adalahStatus(teks) ? teks : "semua";
 }
 
 export function bacaBilanganPositif(

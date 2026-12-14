@@ -7,9 +7,9 @@ type Ukuran = "sm" | "md";
 
 const GAYA_VARIAN: Record<Varian, string> = {
   primary: "bg-brand text-white hover:bg-brand-dark",
-  secondary: "border border-brand bg-transparent text-brand hover:bg-brand-50",
+  secondary: "border border-brand bg-transparent text-brand hover:bg-brand-50 dark:border-blue-300 dark:text-blue-300 dark:hover:bg-slate-700",
   danger: "bg-danger text-white hover:bg-danger-dark",
-  ghost: "bg-transparent text-brand hover:bg-brand-50",
+  ghost: "bg-transparent text-brand hover:bg-brand-50 dark:text-blue-300 dark:hover:bg-slate-700",
 };
 
 const GAYA_UKURAN: Record<Ukuran, string> = {

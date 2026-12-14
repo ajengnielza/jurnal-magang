@@ -16,11 +16,11 @@ export default function Kartu({
   return (
     <section
       className={cn(
-        "mb-5 rounded-lg border border-neutral-200 bg-white p-5 shadow-sm",
+        "mb-5 rounded-lg border border-neutral-200 bg-white p-5 text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100",
         className,
       )}
     >
-      <h2 className="mb-4 text-[1.1rem] font-semibold">
+      <h2 className="mb-4 text-[1.1rem] font-semibold text-slate-900 dark:text-slate-100">
         {judul}
       </h2>
 

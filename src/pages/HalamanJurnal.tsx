@@ -1,26 +1,27 @@
 
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 
-import { hapusJurnal } from "../api/jurnal";
-import { kunciJurnal } from "../api/kunci";
 import HasilDaftarJurnal from "../components/jurnal/HasilDaftarJurnal";
-import Button from "../components/ui/Button";
 import Kartu from "../components/ui/Kartu";
+import KeadaanKosong from "../components/ui/KeadaanKosong";
+
 import {
   jurnalSayaOptions,
   useJurnalSaya,
+  useHapusJurnal,
 } from "../hooks/jurnal";
+
 import { bacaHalaman } from "../utils/parameter";
 
 export default function HalamanJurnal() {
   const queryClient = useQueryClient();
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
 
   const halaman = bacaHalaman(params.get("halaman"));
   const query = useJurnalSaya(halaman);
+  const hapus = useHapusJurnal();
 
   // Prefetch halaman berikutnya setelah halaman ini selesai dimuat.
   const adaBerikutnya =
@@ -38,28 +39,26 @@ export default function HalamanJurnal() {
     setParams({ halaman: String(tujuan) });
   }
 
-  // Menghapus jurnal dan memperbarui cache.
-  async function hapus(id: number) {
-    await hapusJurnal(id);
-
-    await queryClient.invalidateQueries({
-      queryKey: kunciJurnal.semua,
-    });
-  }
-
   return (
     <>
       <h1>Jurnal saya</h1>
 
-      <Button onClick={() => navigate("/jurnal/baru")}>
-        Tulis jurnal baru
-      </Button>
+      <p>
+        <Link to="/jurnal/baru">Tulis jurnal baru</Link>
+      </p>
 
       <Kartu judul="Daftar jurnal">
         <HasilDaftarJurnal
           query={query}
           onGantiHalaman={gantiHalaman}
-          onHapus={hapus}
+          onHapus={(id) => hapus.mutate(id)}
+          kosong={
+            <KeadaanKosong judul="Belum ada jurnal">
+              <Link to="/jurnal/baru">
+                Tulis jurnal pertamamu
+              </Link>
+            </KeadaanKosong>
+          }
         />
       </Kartu>
     </>

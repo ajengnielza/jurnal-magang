@@ -837,7 +837,52 @@ Karena itu, pembaruan optimistis perlu memiliki mekanisme rollback dan sinkronis
 2. **Jarak antar elemen menggunakan skala Tailwind**, seperti `gap-4`, `gap-6`, atau `space-y-4`, bukan nilai piksel bebas.
 3. **Menggunakan pendekatan mobile-first**: kelas tanpa awalan digunakan untuk tampilan ponsel, sedangkan awalan seperti `md:` digunakan untuk menyesuaikan tampilan layar yang lebih lebar.
 
-## 20. Penutup
+## Tema dan Aksesibilitas
+
+### Tema
+
+Tiga pilihan: terang, gelap, dan ikuti sistem (bawaan). Pilihan disimpan di `localStorage` (kunci `tema`, nilai teks polos).
+
+Ini satu-satunya penggunaan `localStorage` di aplikasi: preferensi non-rahasia. Token tidak pernah disimpan di storage.
+
+Tema ditentukan oleh skrip kecil di `index.html` SEBELUM React berjalan, supaya tidak ada kilatan putih.
+
+Kelas `dark` di `<html>` mengendalikan `dark:` (lewat `@custom-variant`).
+
+Komponen CSS Modules yang belum dimigrasi ikut gelap lewat penimpaan token di `:root.dark`.
+
+### Audit Aksesibilitas
+
+Audit dilakukan menggunakan keyboard dan Lighthouse. Pengujian Lighthouse menggunakan kategori Accessibility.
+
+| Halaman | Lighthouse terang | Lighthouse gelap | axe |
+|---|---:|---:|---|
+| /jurnal | 100 | 100 | Belum dijalankan |
+| /mentor/jurnal | 100 | 100 | Belum dijalankan |
+
+**Hasil pemeriksaan keyboard:**
+- Navigasi menggunakan tombol `Tab` berhasil.
+- Elemen interaktif dapat difokuskan.
+- Tombol dan tautan dapat dioperasikan menggunakan `Enter`.
+
+Skor hanyalah sebagian bukti: alat otomatis tidak menangkap seluruh masalah aksesibilitas. Pemeriksaan manual tambahan tetap diperlukan.
+
+### Temuan dan Perbaikan
+
+| Temuan | Lapis | Tingkat | Perbaikan |
+|---|---|---|---|
+| Tampilan beberapa komponen CSS Modules belum mengikuti tema gelap dengan benar | Tema | Sedang | Menambahkan penimpaan token pada `:root.dark` agar komponen seperti `FormJurnal`, `FormReview`, dan `FormLogin` mengikuti tema gelap. |
+| Navigasi keyboard perlu diperiksa | 1 (Keyboard) | Selesai diuji | Memastikan elemen interaktif dapat difokuskan dengan `Tab` dan dioperasikan menggunakan `Enter`. |
+| Aksesibilitas halaman perlu diverifikasi | 2 (Lighthouse) | Selesai diuji | Menjalankan Lighthouse pada halaman `/jurnal` dan `/mentor/jurnal` dalam mode terang dan gelap. Seluruh pengujian memperoleh skor 100. |
+
+### Keterbatasan
+
+- Beberapa komponen masih menggunakan CSS Modules, yaitu `FormLogin`, `FilterJurnal`, `FormJurnal`, `FormReview`, `RingkasanJurnal`, dan `PesertaCard`. Penyesuaian tema gelap dilakukan melalui token pada `:root.dark`.
+- Penggunaan `localStorage` terdapat pada hook `useLocalStorage.ts` untuk penyimpanan preferensi tema. Perlu dipastikan tidak digunakan untuk menyimpan token autentikasi.
+- Beberapa `console.log` masih ditemukan pada komponen aplikasi dan latihan. Log debug yang tidak diperlukan perlu dibersihkan sebelum rilis.
+
+
+## Penutup
 
 Pada akhir pengembangan hingga Minggu 21, aplikasi Jurnal Magang telah menggunakan integrasi REST API, autentikasi access token dan refresh token, pemulihan sesi, pembatasan hak akses berdasarkan role, pengelolaan jurnal peserta, panel mentor, serta pengelolaan server state menggunakan TanStack Query.
 

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router";
 import type { Jurnal } from "../../api/types";
@@ -11,21 +12,31 @@ interface BarisTabelJurnalProps {
 }
 
 export default function BarisTabelJurnal({ jurnal }: BarisTabelJurnalProps) {
-  const [sedangReview, setSedangReview] = useState(false); // keadaan UI milik baris ini saja
-  const idReview = `review-${jurnal.id}`;
+  const [sedangReview, setSedangReview] = useState(false);
+  const idReview = `review-baris-${jurnal.id}`;
 
   return (
     <>
-      <tr className="border-t border-slate-200 align-top">
-        <td className="whitespace-nowrap px-3 py-2">{formatTanggal(jurnal.createdAt)}</td>
-        <td className="px-3 py-2">Peserta #{jurnal.pesertaId}</td>
+      <tr className="border-t border-slate-200 align-top dark:border-slate-700">
+        <td className="whitespace-nowrap px-3 py-2">
+          {formatTanggal(jurnal.createdAt)}
+        </td>
+
         <td className="px-3 py-2">
-          <span className="line-clamp-2 max-w-md">{jurnal.kegiatan}</span>{" "}
+          Peserta #{jurnal.pesertaId}
+        </td>
+
+        <td className="px-3 py-2">
+          <span className="line-clamp-2 max-w-md">
+            {jurnal.kegiatan}
+          </span>{" "}
           <Link to={`/jurnal/${jurnal.id}`}>Detail</Link>
         </td>
+
         <td className="px-3 py-2">
           <StatusBadge status={jurnal.statusReview} />
         </td>
+
         <td className="px-3 py-2">
           <Button
             variant="secondary"
@@ -41,7 +52,10 @@ export default function BarisTabelJurnal({ jurnal }: BarisTabelJurnalProps) {
 
       {sedangReview && (
         <tr id={idReview}>
-          <td colSpan={5} className="bg-slate-50 px-3 py-3">
+          <td
+            colSpan={5}
+            className="bg-slate-50 px-3 py-3 dark:bg-slate-800/50"
+          >
             <FormReview
               jurnal={jurnal}
               onSelesai={() => setSedangReview(false)}

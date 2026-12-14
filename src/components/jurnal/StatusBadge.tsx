@@ -1,30 +1,42 @@
-import type { StatusReview } from "../../api/types";
-import Badge, { type BadgeVariasi } from "../ui/Badge";
 
-const TAMPILAN: Record<
-  StatusReview,
-  { label: string; variasi: BadgeVariasi }
-> = {
+import type { StatusReview } from "../../api/types";
+import { cn } from "../../utils/cn";
+
+const GAYA: Record<StatusReview, { kelas: string; teks: string }> = {
   belum: {
-    label: "Belum direview",
-    variasi: "netral",
+    kelas: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
+    teks: "Belum direview",
   },
   disetujui: {
-    label: "Disetujui",
-    variasi: "sukses",
+    kelas: "bg-green-100 text-green-900 dark:bg-green-900/40 dark:text-green-200",
+    teks: "Disetujui",
   },
   revisi: {
-    label: "Perlu revisi",
-    variasi: "peringatan",
+    kelas: "bg-red-100 text-red-900 dark:bg-red-900/40 dark:text-red-200",
+    teks: "Perlu revisi",
   },
 };
 
 interface StatusBadgeProps {
   status: StatusReview;
+  className?: string;
 }
 
-export default function StatusBadge({ status }: StatusBadgeProps) {
-  const { label, variasi } = TAMPILAN[status];
+export default function StatusBadge({
+  status,
+  className,
+}: StatusBadgeProps) {
+  const g = GAYA[status];
 
-  return <Badge variasi={variasi}>{label}</Badge>;
+  return (
+    <span
+      className={cn(
+        "inline-block rounded-full px-2.5 py-0.5 text-xs font-medium",
+        g.kelas,
+        className
+      )}
+    >
+      {g.teks}
+    </span>
+  );
 }
