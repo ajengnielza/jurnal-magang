@@ -56,7 +56,7 @@ export default function AppShell() {
       {/* Tautan lompat untuk pengguna keyboard */}
       <a
         href="#konten"
-       className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow dark:focus:bg-slate-800"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow dark:focus:bg-slate-800"
       >
         Lompat ke konten
       </a>
@@ -110,7 +110,7 @@ export default function AppShell() {
             ))}
 
             {nama && (
-                <span className="px-3 py-2 text-sm text-slate-600 dark:text-slate-400">
+              <span className="px-3 py-2 text-sm text-slate-600 dark:text-slate-400">
                 {nama}
               </span>
             )}

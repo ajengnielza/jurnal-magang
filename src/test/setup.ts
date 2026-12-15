@@ -6,6 +6,7 @@ import { afterEach } from "vitest";
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  document.documentElement.classList.remove("dark");
 });
 
 // jsdom tidak punya matchMedia (dipakai useTema)
