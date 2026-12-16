@@ -25,6 +25,14 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    environmentOptions: {
+      jsdom: {
+        url: "http://localhost:3000",
+      },
+    },
+    env: {
+      VITE_API_URL: "",
+    },
     setupFiles: ["./src/test/setup.ts"],
   },
 });
