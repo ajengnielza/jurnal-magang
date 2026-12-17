@@ -34,7 +34,9 @@ function tanggalValid(nilai: string | null): string | undefined {
 
   const d = new Date(`${nilai}T00:00:00.000Z`);
 
-  if (Number.isNaN(d.getTime())) return undefined;
+  if (Number.isNaN(d.getTime())) {
+    return undefined;
+  }
 
   return d.toISOString().startsWith(nilai) ? nilai : undefined;
 }
@@ -81,7 +83,9 @@ export function ubahParam(
     }
   }
 
-  if (opsi.resetHalaman) baru.delete("halaman");
+  if (opsi.resetHalaman) {
+    baru.delete("halaman");
+  }
 
   return baru;
 }

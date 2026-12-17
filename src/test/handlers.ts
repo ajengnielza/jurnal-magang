@@ -1,6 +1,7 @@
 
 import { http, HttpResponse } from "msw";
-import type { Jurnal, PaginationMeta } from "../api/types";
+import type { Jurnal, PaginationMeta, Peserta } from "../api/types";
+import { penggunaUji } from "./data";
 
 export const API = "http://localhost:3000/api/v1";
 
@@ -43,13 +44,52 @@ export function daftarRespons(
 export function responError(
   kode: string,
   pesan: string,
-  requestId = "req-uji-1",
+  opsi: { requestId?: string; detail?: unknown[] } = {},
 ) {
   return {
     sukses: false,
-    error: { kode, pesan, detail: [] },
-    requestId,
+    error: { kode, pesan, detail: opsi.detail ?? [] },
+    requestId: opsi.requestId ?? "req-uji-1",
   };
+}
+
+export function responLogin(role: Peserta["role"] = "peserta") {
+  return {
+    sukses: true,
+    pesan: "Login berhasil",
+    data: {
+      accessToken: "token-palsu",
+      peserta: penggunaUji(role),
+    },
+  };
+}
+
+export function responRefresh(token = "token-baru") {
+  return {
+    sukses: true,
+    pesan: "Token diperbarui",
+    data: { accessToken: token },
+  };
+}
+
+export function responMe(role: Peserta["role"] = "peserta") {
+  return {
+    sukses: true,
+    pesan: "Berhasil",
+    data: penggunaUji(role),
+  };
+}
+
+// Sesi aktif untuk pengujian autentikasi.
+export function sesiAktif(role: Peserta["role"] = "peserta") {
+  return [
+    http.post(`${API}/auth/refresh`, () =>
+      HttpResponse.json(responRefresh()),
+    ),
+    http.get(`${API}/me`, () =>
+      HttpResponse.json(responMe(role)),
+    ),
+  ];
 }
 
 const dua = () => [
@@ -62,10 +102,19 @@ const dua = () => [
 ];
 
 export const handlers = [
+  // Bawaan: pengguna belum memiliki sesi.
+  http.post(`${API}/auth/refresh`, () =>
+    HttpResponse.json(
+      responError("REFRESH_TOKEN_INVALID", "Sesi tidak ditemukan"),
+      { status: 401 },
+    ),
+  ),
+
   http.get(`${API}/jurnal`, () =>
     HttpResponse.json(daftarRespons(dua())),
   ),
-  http.get(`${API}/me/jurnal`, () =>
+
+    http.get(`${API}/me/jurnal`, () =>
     HttpResponse.json(daftarRespons(dua(), { limit: 5 })),
   ),
 ];

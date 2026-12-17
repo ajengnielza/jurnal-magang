@@ -11,13 +11,15 @@ interface BarisTabelJurnalProps {
   jurnal: Jurnal;
 }
 
-export default function BarisTabelJurnal({ jurnal }: BarisTabelJurnalProps) {
+export default function BarisTabelJurnal({
+  jurnal,
+}: BarisTabelJurnalProps) {
   const [sedangReview, setSedangReview] = useState(false);
-  const idReview = `review-baris-${jurnal.id}`;
+  const idReview = `review-${jurnal.id}`;
 
   return (
     <>
-      <tr className="border-t border-slate-200 align-top dark:border-slate-700">
+      <tr className="border-t border-slate-200 align-top">
         <td className="whitespace-nowrap px-3 py-2">
           {formatTanggal(jurnal.createdAt)}
         </td>
@@ -52,10 +54,7 @@ export default function BarisTabelJurnal({ jurnal }: BarisTabelJurnalProps) {
 
       {sedangReview && (
         <tr id={idReview}>
-          <td
-            colSpan={5}
-            className="bg-slate-50 px-3 py-3 dark:bg-slate-800/50"
-          >
+          <td colSpan={5} className="bg-slate-50 px-3 py-3">
             <FormReview
               jurnal={jurnal}
               onSelesai={() => setSedangReview(false)}

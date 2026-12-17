@@ -4,10 +4,19 @@ import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { MemoryRouter } from "react-router";
+import AuthProvider from "../auth/AuthProvider";
+
+interface OpsiRender {
+  rute?: string;
+  denganAuth?: boolean;
+}
 
 export function renderDenganProvider(
   ui: ReactElement,
-  { rute = "/" }: { rute?: string } = {},
+  {
+    rute = "/",
+    denganAuth = false,
+  }: OpsiRender = {},
 ) {
   // QueryClient baru untuk setiap tes agar cache tidak bocor.
   const client = new QueryClient({
@@ -23,7 +32,11 @@ export function renderDenganProvider(
     ...render(
       <QueryClientProvider client={client}>
         <MemoryRouter initialEntries={[rute]}>
-          {ui}
+          {denganAuth ? (
+            <AuthProvider>{ui}</AuthProvider>
+          ) : (
+            ui
+          )}
         </MemoryRouter>
       </QueryClientProvider>,
     ),

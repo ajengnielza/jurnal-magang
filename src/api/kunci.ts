@@ -5,16 +5,16 @@ import type { FilterJurnalApi } from "./jurnal";
 export const kunciJurnal = {
   semua: ["jurnal"] as const,
 
-  // Kunci awalan untuk semua halaman jurnal milik sendiri
+  // Kunci awalan jurnal milik sendiri
   sayaSemua: ["jurnal", "saya"] as const,
 
   saya: (halaman: number) =>
     ["jurnal", "saya", { halaman }] as const,
 
-  // Kunci awalan untuk semua daftar jurnal mentor
+  // Kunci awalan jurnal mentor
   mentorSemua: ["jurnal", "mentor"] as const,
 
-  // Seluruh filter dimasukkan ke query key
+  // Seluruh filter masuk ke query key
   mentor: (filter: FilterJurnalApi) =>
     ["jurnal", "mentor", filter] as const,
 

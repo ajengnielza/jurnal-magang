@@ -15,9 +15,9 @@ import {
   buatJurnal,
   hapusJurnal,
   reviewJurnal,
+  type FilterJurnalApi,
 } from "../api/jurnal";
 
-import type { FilterJurnalApi } from "../api/jurnal";
 import { kunciJurnal } from "../api/kunci";
 
 import type {
@@ -35,10 +35,7 @@ export const jurnalSayaOptions = (halaman: number) =>
 // 2. Opsi query jurnal mentor
 export const jurnalMentorOptions = (filter: FilterJurnalApi) =>
   queryOptions({
-    // Semua parameter filter masuk ke query key
     queryKey: kunciJurnal.mentor(filter),
-
-    // Mengambil jurnal sesuai filter URL
     queryFn: ({ signal }) =>
       ambilSemuaJurnal(filter, { signal }),
   });
@@ -82,12 +79,10 @@ export function useBuatJurnal() {
     mutationFn: (data: JurnalBaru) => buatJurnal(data),
 
     onSuccess: async () => {
-      // Tandai semua query jurnal sebagai basi
       await queryClient.invalidateQueries({
         queryKey: kunciJurnal.semua,
       });
 
-      // Perbarui halaman pertama jurnal milik pengguna
       await queryClient.refetchQueries({
         queryKey: kunciJurnal.saya(1),
         stale: true,
@@ -147,15 +142,12 @@ export function useReviewDetailOptimistis(id: number) {
       reviewJurnal(id, review),
 
     onMutate: async (review) => {
-      // 1. Hentikan query yang sedang berjalan
       await queryClient.cancelQueries({
         queryKey: opsi.queryKey,
       });
 
-      // 2. Simpan data lama untuk rollback
       const sebelumnya = queryClient.getQueryData(opsi.queryKey);
 
-      // 3. Ubah cache sebelum server menjawab
       queryClient.setQueryData(opsi.queryKey, (lama) =>
         lama
           ? {
@@ -172,7 +164,6 @@ export function useReviewDetailOptimistis(id: number) {
       return { sebelumnya };
     },
 
-    // 4. Jika server gagal, kembalikan data lama
     onError: (_error, _review, konteks) => {
       if (konteks) {
         queryClient.setQueryData(
@@ -182,7 +173,6 @@ export function useReviewDetailOptimistis(id: number) {
       }
     },
 
-    // 5. Sinkronkan kembali dengan data server
     onSettled: async () => {
       await Promise.all([
         queryClient.invalidateQueries({
