@@ -2,7 +2,7 @@
 import { screen, within } from "@testing-library/react";
 import { delay, http, HttpResponse } from "msw";
 import { Route, Routes } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ambilJurnalSaya, ambilSemuaJurnal } from "../api/jurnal";
 import HalamanMentorJurnal from "../pages/HalamanMentorJurnal";
 import {
@@ -26,37 +26,53 @@ const kedaluwarsa = () =>
 describe("refresh token otomatis", () => {
   it("memperbarui token lalu mengulang permintaan dengan token baru", async () => {
     let jumlahRefresh = 0;
+    let credentials: RequestCredentials | undefined;
     const header: { nilai?: string | null } = {};
 
-    server.use(
-      http.get(`${API}/jurnal`, kedaluwarsa, { once: true }),
-      http.get(`${API}/jurnal`, ({ request }) => {
-        header.nilai = request.headers.get("Authorization");
+    const fetchAsli = globalThis.fetch;
 
-        return HttpResponse.json(
-          daftarRespons([
-            jurnalContoh({ kegiatan: "Jurnal setelah refresh" }),
-          ]),
-        );
-      }),
-      http.post(`${API}/auth/refresh`, () => {
-        jumlahRefresh += 1;
-        return HttpResponse.json(responRefresh("token-baru"));
-      }),
-    );
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation((input, init) => {
+        credentials = init?.credentials;
+        return fetchAsli(input, init);
+      });
 
-    renderDenganProvider(<HalamanMentorJurnal />, {
-      rute: "/mentor/jurnal",
-    });
+    try {
+      server.use(
+        http.get(`${API}/jurnal`, kedaluwarsa, { once: true }),
+        http.get(`${API}/jurnal`, ({ request }) => {
+          header.nilai = request.headers.get("Authorization");
 
-    const tabel = await screen.findByRole("table");
+          return HttpResponse.json(
+            daftarRespons([
+              jurnalContoh({ kegiatan: "Jurnal setelah refresh" }),
+            ]),
+          );
+        }),
+        http.post(`${API}/auth/refresh`, () => {
+          jumlahRefresh += 1;
 
-    expect(
-      await within(tabel).findByText("Jurnal setelah refresh"),
-    ).toBeInTheDocument();
+          return HttpResponse.json(responRefresh("token-baru"));
+        }),
+      );
 
-    expect(jumlahRefresh).toBe(1);
-    expect(header.nilai).toBe("Bearer token-baru");
+      renderDenganProvider(<HalamanMentorJurnal />, {
+        rute: "/mentor/jurnal",
+      });
+
+      const tabel = await screen.findByRole("table");
+
+      expect(
+        await within(tabel).findByText("Jurnal setelah refresh"),
+      ).toBeInTheDocument();
+
+      expect(jumlahRefresh).toBe(1);
+      expect(header.nilai).toBe("Bearer token-baru");
+      expect(credentials).toBe("include");
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 
   it("401 selain TOKEN_EXPIRED tidak memicu refresh", async () => {
@@ -127,29 +143,28 @@ describe("refresh token otomatis", () => {
     expect(jumlahRefresh).toBe(2);
   });
 
-  
-it("dua permintaan serentak yang kedaluwarsa hanya memicu satu pemanggilan refresh", async () => {
-  let jumlahRefresh = 0;
+  it("dua permintaan serentak yang kedaluwarsa hanya memicu satu pemanggilan refresh", async () => {
+    let jumlahRefresh = 0;
 
-  server.use(
-    http.get(`${API}/jurnal`, kedaluwarsa, { once: true }),
-    http.get(`${API}/me/jurnal`, kedaluwarsa, { once: true }),
-    http.post(`${API}/auth/refresh`, async () => {
-      jumlahRefresh += 1;
+    server.use(
+      http.get(`${API}/jurnal`, kedaluwarsa, { once: true }),
+      http.get(`${API}/me/jurnal`, kedaluwarsa, { once: true }),
+      http.post(`${API}/auth/refresh`, async () => {
+        jumlahRefresh += 1;
 
-      await delay(50);
+        await delay(50);
 
-      return HttpResponse.json(responRefresh());
-    }),
-  );
+        return HttpResponse.json(responRefresh());
+      }),
+    );
 
-  const [mentor, saya] = await Promise.all([
-    ambilSemuaJurnal({ page: 1, limit: 10 }),
-    ambilJurnalSaya({ halaman: 1, batas: 5 }),
-  ]);
+    const [mentor, saya] = await Promise.all([
+      ambilSemuaJurnal({ page: 1, limit: 10 }),
+      ambilJurnalSaya({ halaman: 1, batas: 5 }),
+    ]);
 
-  expect(mentor.daftar).toHaveLength(2);
-  expect(saya.daftar).toHaveLength(2);
-  expect(jumlahRefresh).toBe(1);
-    });
+    expect(mentor.daftar).toHaveLength(2);
+    expect(saya.daftar).toHaveLength(2);
+    expect(jumlahRefresh).toBe(1);
+  });
 });
