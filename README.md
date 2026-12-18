@@ -886,6 +886,21 @@ Fungsi murni lebih mudah diuji karena hasilnya hanya bergantung pada input yang 
 
 Berbeda dengan pengujian komponen yang membutuhkan lingkungan seperti jsdom, provider, dan proses render. Oleh karena itu, pengujian fungsi murni lebih sederhana dan mudah dilakukan.
 
+## Langkah 7: Sesi Rusakkan Kodeku
+
+Melakukan percobaan dengan sengaja membuat bug pada kode untuk mengetahui apakah pengujian otomatis dapat mendeteksinya.
+
+| No. | Bug yang Dibuat | File | Hasil Pengujian |
+|---|---|---|---|
+| 1 | Menu tidak menutup setelah tautan diklik | `src/components/layout/AppShell.tsx` | Terdeteksi (1 tes gagal) |
+| 2 | Teks status belum dan revisi tertukar | `src/components/jurnal/StatusBadge.tsx` | Terdeteksi (2 tes gagal) |
+| 3 | Status memeriksa diarahkan ke halaman login | `src/auth/RutePrivat.tsx` | Terdeteksi (6 tes gagal) |
+| 4 | Ikon panah pengurutan terbalik | `src/components/jurnal/KepalaUrut.tsx` | Terdeteksi (2 tes gagal) |
+
+### Kesimpulan
+
+Seluruh 4 bug berhasil dideteksi oleh pengujian otomatis. Setelah setiap percobaan, kode dikembalikan ke kondisi semula menggunakan `git restore`. Pemeriksaan terakhir menunjukkan working tree bersih.
+
 ## Penutup
 
 Pada akhir pengembangan hingga Minggu 21, aplikasi Jurnal Magang telah menggunakan integrasi REST API, autentikasi access token dan refresh token, pemulihan sesi, pembatasan hak akses berdasarkan role, pengelolaan jurnal peserta, panel mentor, serta pengelolaan server state menggunakan TanStack Query.
