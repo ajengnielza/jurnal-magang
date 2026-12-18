@@ -23,16 +23,30 @@ export default defineConfig({
       },
     },
   },
-  test: {
-    environment: "jsdom",
-    environmentOptions: {
-      jsdom: {
-        url: "http://localhost:3000",
-      },
+  
+test: {
+  environment: "jsdom",
+  environmentOptions: {
+    jsdom: {
+      url: "http://localhost:3000",
     },
-    env: {
-      VITE_API_URL: "",
-    },
-    setupFiles: ["./src/test/setup.ts"],
   },
+  env: {
+    VITE_API_URL: "",
+  },
+  setupFiles: ["./src/test/setup.ts"],
+  coverage: {
+    provider: "v8",
+    include: ["src/**/*.{ts,tsx}"],
+   exclude: [
+    "src/**/*.test.{ts,tsx}",
+    "src/test/**",
+    "src/main.tsx",
+    "src/**/*.d.ts",
+    "src/latihan/**",
+  ],
+    reporter: ["text", "html", "json-summary"],
+  },
+},
+
 });
