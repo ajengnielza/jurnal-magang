@@ -24,5 +24,9 @@ router.get("/unauthorized", asyncHandler(async () => {
   throw new UnauthorizedError();
 }));
 
+router.get("/server-error", asyncHandler(async () => {
+  throw new Error("Test Internal Server Error");
+}));
+
 
 export default router;

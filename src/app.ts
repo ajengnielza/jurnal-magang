@@ -11,6 +11,7 @@ import { errorHandler, notFoundHandler } from "./middlewares/error.middleware";
 import { config } from "./config/env.config";
 import swaggerUi from "swagger-ui-express";
 import { spec } from "./docs/swagger";
+import healthCheckRoutes from "./routes/health-check.routes";
 
 const app: Application = express();
 
@@ -40,9 +41,10 @@ app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 app.use(requestLogger);
 
+app.use("/api", healthCheckRoutes);
+
 app.use("/api/v1", healthRoutes);
 app.use("/api/v1", routes);
-
 app.get("/test", (req: Request, res: Response) => {
   res.json({ pesan: "Halo", requestId: req.requestId });
 });

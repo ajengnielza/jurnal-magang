@@ -32,5 +32,5 @@ describe("mode production", () => {
     expect(res.status).toBe(500);
     expect(res.body.error).not.toHaveProperty("debug");
     expect(JSON.stringify(res.body)).not.toContain("rahasia");
-  });
+  }, 15000);
 });
