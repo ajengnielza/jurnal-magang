@@ -1,0 +1,88 @@
+
+@import "tailwindcss";
+
+/* Token warna aplikasi untuk utilitas Tailwind */
+@theme {
+  --color-brand: #2563eb;
+  --color-brand-dark: #1d4ed8;
+  --color-brand-50: #eff6ff;
+  --color-danger: #dc2626;
+  --color-danger-dark: #b91c1c;
+  --color-success: #16a34a;
+  --font-sans: system-ui, sans-serif;
+}
+
+/* Mode gelap dikendalikan kelas dark pada elemen html */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --warna-utama: #2563eb;
+  --warna-bahaya: #dc2626;
+  --warna-sukses: #16a34a;
+  --warna-peringatan: #d97706;
+  --warna-teks: #1f2937;
+  --warna-teks-redup: #4b5563;
+  --warna-latar: #f9fafb;
+  --warna-permukaan: #ffffff;
+  --warna-batas: #e5e7eb;
+  --jari-jari: 8px;
+
+  color-scheme: light;
+}
+
+/* Jembatan token untuk CSS Modules yang belum dimigrasi */
+:root.dark {
+  color-scheme: dark;
+
+  --warna-latar: #0f172a;
+  --warna-teks: #f1f5f9;
+  --warna-permukaan: #1e293b;
+  --warna-batas: #334155;
+  --warna-teks-redup: #94a3b8;
+  --warna-utama: #93c5fd;
+  --warna-bahaya: #f87171;
+}
+
+/* Pengaturan dasar seluruh elemen */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Pengaturan fokus keyboard */
+:focus-visible {
+  outline: 3px solid #111827;
+  outline-offset: 3px;
+}
+
+/* Gaya dasar aplikasi */
+@layer base {
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+  }
+
+  h1 {
+    @apply mb-4 text-2xl font-bold;
+  }
+
+  h2 {
+    @apply mb-3 text-xl font-semibold;
+  }
+
+  ul {
+    @apply list-disc pl-6;
+  }
+
+  a {
+    @apply text-brand underline dark:text-blue-300;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100;
+  }
+}
