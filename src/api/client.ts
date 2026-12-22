@@ -12,8 +12,6 @@ interface OpsiRequest {
   signal?: AbortSignal;
 }
 
-const LINTAS_ORIGIN = BASE_URL.startsWith("http");
-
 // Access token hanya disimpan di memori.
 // Refresh token disimpan di HttpOnly Cookie.
 let accessToken: string | null = null;
@@ -29,14 +27,14 @@ export function setAccessToken(token: string | null): void {
 }
 
 export function setSesiBerakhirHandler(
-  fn: (() => void) | null
+  fn: (() => void) | null,
 ): void {
   tanganiSesiBerakhir = fn;
 }
 
 function buatUrl(
   path: string,
-  query?: Record<string, NilaiQuery>
+  query?: Record<string, NilaiQuery>,
 ): string {
   const url = new URL(BASE_URL + path, window.location.origin);
 
@@ -53,7 +51,7 @@ function buatUrl(
 async function kirim<T>(
   metode: Metode,
   path: string,
-  opsi: OpsiRequest = {}
+  opsi: OpsiRequest = {},
 ): Promise<T> {
   const headers: Record<string, string> = {
     Accept: "application/json, */*",
@@ -70,6 +68,7 @@ async function kirim<T>(
   let res: Response;
 
   try {
+    console.log("CREDENTIALS YANG DIKIRIM:", "include");
     res = await fetch(buatUrl(path, opsi.query), {
       method: metode,
       headers,
@@ -78,7 +77,7 @@ async function kirim<T>(
           ? JSON.stringify(opsi.body)
           : undefined,
       signal: opsi.signal,
-      credentials: LINTAS_ORIGIN ? "include" : "same-origin",
+      credentials: "include",
     });
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
@@ -88,7 +87,7 @@ async function kirim<T>(
     throw new ApiError(
       "Tidak dapat terhubung ke server",
       0,
-      "NETWORK_ERROR"
+      "NETWORK_ERROR",
     );
   }
 
@@ -113,7 +112,7 @@ async function kirim<T>(
       res.status,
       info?.kode ?? "BAD_RESPONSE",
       info?.detail ?? [],
-      info?.requestId ?? requestId
+      info?.requestId ?? requestId,
     );
   }
 
@@ -127,7 +126,7 @@ async function kirim<T>(
       res.status,
       "BAD_RESPONSE",
       [],
-      requestId
+      requestId,
     );
   }
 
@@ -140,14 +139,15 @@ export function refreshSekali(): Promise<string> {
   if (sedangRefresh === null) {
     sedangRefresh = (async () => {
       try {
-        // Gunakan kirim, bukan request, agar refresh tidak memicu refresh lagi.
-        const body = await kirim<RefreshResponse>("POST", "/auth/refresh");
+        const body = await kirim<RefreshResponse>(
+          "POST",
+          "/auth/refresh",
+        );
 
         accessToken = body.data.accessToken;
 
         return body.data.accessToken;
       } finally {
-        // Mengosongkan Promise agar refresh berikutnya dapat berjalan.
         sedangRefresh = null;
       }
     })();
@@ -161,7 +161,7 @@ export function refreshSekali(): Promise<string> {
 export async function request<T>(
   metode: Metode,
   path: string,
-  opsi: OpsiRequest = {}
+  opsi: OpsiRequest = {},
 ): Promise<T> {
   try {
     return await kirim<T>(metode, path, opsi);
@@ -175,8 +175,10 @@ export async function request<T>(
       await refreshSekali();
     } catch (errRefresh) {
       // Hanya respons 401 yang berarti sesi benar-benar berakhir.
-      // Gangguan jaringan tidak otomatis membuat pengguna logout.
-      if (errRefresh instanceof ApiError && errRefresh.status === 401) {
+      if (
+        errRefresh instanceof ApiError &&
+        errRefresh.status === 401
+      ) {
         accessToken = null;
         tanganiSesiBerakhir?.();
       }
