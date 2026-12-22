@@ -1,0 +1,64 @@
+
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsString,
+  Matches,
+  MaxLength,
+  MinLength,
+} from "class-validator";
+import { KeHurufKecil, Trim } from "./decorators/transform";
+import { Sama } from "./decorators/sama";
+
+export class RegisterDto {
+  @Trim()
+  @IsString({ message: "Nama harus berupa teks" })
+  @MinLength(3, { message: "Nama minimal 3 karakter" })
+  @MaxLength(100, { message: "Nama maksimal 100 karakter" })
+  nama!: string;
+
+  @Trim()
+  @IsString({ message: "Sekolah harus berupa teks" })
+  @MinLength(3, { message: "Sekolah minimal 3 karakter" })
+  @MaxLength(100, { message: "Sekolah maksimal 100 karakter" })
+  sekolah!: string;
+
+  @Trim()
+  @KeHurufKecil()
+  @IsEmail({}, { message: "Format email tidak valid" })
+  email!: string;
+
+  @IsString({ message: "Password harus berupa teks" })
+  @MinLength(8, { message: "Password minimal 8 karakter" })
+  @MaxLength(72, { message: "Password maksimal 72 karakter" })
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d).+$/, {
+    message: "Password harus mengandung huruf dan angka",
+  })
+  password!: string;
+
+  @IsString({ message: "Konfirmasi password harus berupa teks" })
+  @Sama("password", {
+    message: "Konfirmasi password tidak cocok",
+  })
+  konfirmasiPassword!: string;
+}
+
+export class LoginDto {
+  @Trim()
+  @KeHurufKecil()
+  @IsEmail({}, { message: "Format email tidak valid" })
+  email!: string;
+
+  @IsString({ message: "Password harus berupa teks" })
+  @IsNotEmpty({ message: "Password wajib diisi" })
+  password!: string;
+}
+
+export class RefreshTokenDto {
+  @IsString({ message: "refreshToken harus berupa teks" })
+  @IsNotEmpty({ message: "refreshToken wajib diisi" })
+  @MaxLength(2048, {
+    message: "refreshToken terlalu panjang",
+  })
+  refreshToken!: string;
+}
