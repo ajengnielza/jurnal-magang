@@ -1,5 +1,6 @@
 import swaggerJSDoc from "swagger-jsdoc";
 import { components } from "./components";
+import path from "node:path";
 
 export const spec = swaggerJSDoc({
   failOnErrors: true,
@@ -58,5 +59,7 @@ export const spec = swaggerJSDoc({
     security: [{ bearerAuth: [] }],
   },
 
-  apis: ["./src/routes/*.routes.ts"],
+    apis: [
+      `${path.resolve(__dirname, "../routes").replace(/\\/g, "/")}/*.{ts,js}`,
+    ],
 }) as Record<string, unknown>;
