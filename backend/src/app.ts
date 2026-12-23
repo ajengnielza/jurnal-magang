@@ -15,6 +15,8 @@ import healthCheckRoutes from "./routes/health-check.routes";
 
 const app: Application = express();
 
+app.set("trust proxy", process.env.NODE_ENV === "production" ? 1 : false);
+
 app.use(requestIdMiddleware);
 
 if (config.docs.enabled) {
